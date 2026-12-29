@@ -4,11 +4,11 @@
 
 A local trainer for recognizing countries from road markings, signs and other clues in GeoGuessr’s No Move and NMPZ modes. It runs separately from the game.
 
-**What works on main** · The importer downloads and classifies guide content. The API responds at `/api/health`. The web page currently displays the project name.
+## Reviewing clues
 
-## Review preview
+After fetching guides, restart the server so it can load the deck. The local SQLite database keeps your review history. The scheduler mixes new clues with cards due for review.
 
-The [review screen](https://github.com/viniciusbregoli/git-gut-geo/pull/6) is still in development. In the [preview build](https://github.com/viniciusbregoli/git-gut-geo/tree/43819284130d52e8d5378cb1a9ac274f5605be22), press **1** through **4** to choose a country or **Space** to reveal the answer.
+Press **1** through **4** to choose a country in multiple-choice mode. **Space** reveals the answer when the search field is unfocused. Press **Enter** after the reveal to move to the next clue.
 
 ![A sample review question with a speed limit sign and four country choices](docs/review.png)
 
@@ -23,7 +23,8 @@ This screenshot uses a one-card test deck with a [US speed limit sign from Wikim
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm test       # exercises the parser and importer with local fixtures
+pnpm test
+pnpm fetch:plonkit --only portugal   # start with one guide
 pnpm dev        # API on 127.0.0.1:4317, app on http://localhost:5317
 ```
 
