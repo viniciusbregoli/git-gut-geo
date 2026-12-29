@@ -2,19 +2,29 @@
 
 # git-gut-geo
 
-A local, keyboard-first trainer for getting good at GeoGuessr's No Move and NMPZ modes. It turns the community's country guides into a daily spaced-repetition habit: you see a clue (a bollard, a plate, a pole, a road line, a script), name the country, and the scheduler decides when you see it again.
+A local trainer for recognizing countries from road markings, signs and other clues in GeoGuessr’s No Move and NMPZ modes. It runs separately from the game.
 
-It is a training tool only. It never runs alongside a live game.
+## Reviewing clues
+
+After fetching guides, restart the server so it can load the deck. The local SQLite database keeps your review history. The scheduler mixes new clues with cards due for review.
+
+Press **1** through **4** to choose a country in multiple-choice mode. **Space** reveals the answer when the search field is unfocused. Press **Enter** after the reveal to move to the next clue.
+
+![A sample review question with a speed limit sign and four country choices](docs/review.png)
+
+This screenshot uses a one-card test deck with a [US speed limit sign from Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MUTCD_R2-1.svg). The screen always shows the Plonk It credit, including for this local test card.
 
 ## Requirements
 
-- Node.js 24 or newer (it uses the built-in `node:sqlite` module and runs TypeScript directly)
+- Node.js 24 or newer (runs TypeScript directly)
 - pnpm 11
 
 ## Getting started
 
 ```sh
-pnpm install
+pnpm install --frozen-lockfile
+pnpm test
+pnpm fetch:plonkit --only portugal   # start with one guide
 pnpm dev        # API on 127.0.0.1:4317, app on http://localhost:5317
 ```
 
